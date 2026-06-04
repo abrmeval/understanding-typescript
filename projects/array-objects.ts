@@ -33,3 +33,22 @@ let user: {
     id: 1,
   },
 };
+
+//This type means any non-null or undefined value
+let val: {} = "ds";
+val = 2;
+val = true;
+val = { name: "Max" };
+
+//A Record is a data type that lets you define and object with specific keys and value trypes.
+// With Vanilla JavaScript, we can have keys as strings, numbers or symbols and values of any type.
+// With TypeScript, we can use the Record type to specify the types of keys and values in an object.
+let data: Record<string, number | string>;
+
+data = {
+  entry1: "Value1",
+  entry2: 42,
+  //entry3: true, // Error: Type 'boolean' is not assignable to type 'string | number'
+};
+//Record enforces data to be an object
+// data ="";
