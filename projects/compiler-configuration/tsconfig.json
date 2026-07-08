@@ -1,0 +1,83 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+
+    /* ============================================================
+       Modules & Target
+       How TS source is compiled to JS modules and which JS
+       language version to emit.
+       ============================================================ */
+
+    "module": "nodenext",            // "commonjs" — Node classic (require/module.exports) | "esnext" — modern ESM | "nodenext" — Node native ESM (requires .js extensions in relative imports)
+    "target": "esnext",              // JS language version for emitted code. Higher = more modern syntax (optional chaining, async, etc.). e.g. "es2020", "es2021", "es2022", "esnext"
+    "isolatedModules": true,         // Each file compiled independently (faster, required by some bundlers). No cross-file const enums; type re-exports must use `export type`
+    "moduleDetection": "force",     // "auto" — inferred by import/export presence | "force" — every file is a module | "legacy" — only CommonJS files are modules
+
+    /* ============================================================
+       Ambient Types & Libraries
+       Which built-in type definitions (lib) and @types/* packages
+       are included in the compilation.
+       ============================================================ */
+
+    // "lib": ["esnext"],            // Built-in library declarations to include. If unset, defaults are chosen based on `target`
+    "types": ["node"],                     // Which @types/* packages are auto-included. [] — nothing | ["node"] — Node types (run `npm i -D @types/node`)
+
+    /* ============================================================
+       File Layout
+       Where the compiler reads input files from and writes
+       output to.
+       ============================================================ */
+
+    "rootDir": "./src",              // Root directory of input TypeScript source files
+    "outDir": "./dist",             // Output directory for emitted JavaScript
+
+    /* ============================================================
+       Type Checking
+       Strictness controls — the stricter, the safer the code.
+       ============================================================ */
+
+    "strict": true,                  // Master switch: enables ALL strict options (noImplicitAny, strictNullChecks, strictFunctionTypes, strictBindCallApply, strictPropertyInitialization, alwaysStrict, useUnknownInCatchVariables, noImplicitThis)
+
+    // -- Extras (not covered by `strict`) --
+    "noUncheckedIndexedAccess": true,     // Indexing an array/record returns `T | undefined` instead of `T`
+    "exactOptionalPropertyTypes": true,   // Optional `{ x?: T }` cannot be assigned `{ x: undefined }` — omit the key to indicate absence
+    "verbatimModuleSyntax": true,         // Type-only imports must use `import type`; no silent import elision
+    "noUncheckedSideEffectImports": true,  // Side-effect imports (`import "./foo.js"`) must resolve to a real file
+
+    // -- Additional strictness (currently disabled) --
+    // "noImplicitAny": true,                    // Disallow implicit `any` on params/variables (covered by `strict`)
+    // "noImplicitReturns": true,                // Warn when a function path doesn't return a value
+    // "noImplicitOverride": true,               // Require `override` keyword on overridden class members
+    // "noUnusedLocals": true,                   // Error on unused local variables
+    // "noUnusedParameters": true,               // Error on unused function parameters
+    // "noFallthroughCasesInSwitch": true,        // Error on fallthrough cases in switch statements
+    // "noPropertyAccessFromIndexSignature": true, // Force bracket notation for index signature access
+
+    /* ============================================================
+       Emit Options
+       What the compiler outputs and when.
+       ============================================================ */
+
+    "sourceMap": true,               // Generate .js.map source maps for debugging
+    "declaration": true,             // Generate .d.ts declaration files for library consumers
+    "declarationMap": true,          // Generate .d.ts.map for jumping from declaration to source
+    // "noEmit": true,               // Do not emit any JS output (use for type-checking only)
+    // "noEmitOnError": true,        // Only emit if there are no type errors
+    "skipLibCheck": true,            // Skip type checking of .d.ts files from dependencies (faster)
+
+    /* ============================================================
+       JavaScript Support
+       Whether (and how) plain .js files are compiled and checked.
+       ============================================================ */
+
+    // "allowJs": true,              // Allow .js files to be compiled alongside .ts files
+    // "checkJs": true,              // Report type errors in .js files (requires allowJs)
+
+    /* ============================================================
+       JSX (for React projects)
+       How JSX/TSX files are emitted.
+       ============================================================ */
+
+    // "jsx": "react-jsx",           // "preserve" — leave JSX as-is (.jsx) | "react-jsx" — new JSX transform (React 17+) | "react" — classic React.createElement
+  },
+}

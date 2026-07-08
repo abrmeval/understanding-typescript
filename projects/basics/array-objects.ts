@@ -40,7 +40,7 @@ val = 2;
 val = true;
 val = { name: "Max" };
 
-//A Record is a data type that lets you define and object with specific keys and value trypes.
+//A Record is a data type that lets you define an object with specific keys and value types.
 // With Vanilla JavaScript, we can have keys as strings, numbers or symbols and values of any type.
 // With TypeScript, we can use the Record type to specify the types of keys and values in an object.
 let data: Record<string, number | string>;
